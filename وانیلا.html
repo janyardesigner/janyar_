@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کافه وانیلا - طعم اصیل قهوه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nude': '#F5E6D3',
+                        'nude-dark': '#E8D5C4',
+                        'coffee': '#A67C5A',
+                        'coffee-dark': '#8B6F47',
+                        'coffee-light': '#D2B48C'
+                    },
+                    fontFamily: {
+                        'persian': ['Tahoma', 'Arial', 'sans-serif'],
+                        'classic': ['Playfair Display', 'serif'],
+                        'body': ['Crimson Text', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Crimson Text', serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-lift {
+            transition: transform 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        .coffee-steam {
+            animation: steam 3s ease-in-out infinite;
+        }
+        @keyframes steam {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-10px) rotate(5deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-nude text-coffee-dark font-persian">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="text-2xl">☕</div>
+                    <h1 class="text-2xl font-bold text-coffee">کافه وانیلا</h1>
+                </div>
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#home" class="nav-link text-coffee hover:text-coffee-dark transition-colors">خانه</a>
+                    <a href="#menu" class="nav-link text-coffee hover:text-coffee-dark transition-colors">منو</a>
+                    <a href="#about" class="nav-link text-coffee hover:text-coffee-dark transition-colors">درباره ما</a>
+                    <a href="#gallery" class="nav-link text-coffee hover:text-coffee-dark transition-colors">گالری</a>
+                    <a href="#contact" class="nav-link text-coffee hover:text-coffee-dark transition-colors">تماس</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-coffee">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-coffee hover:bg-nude-dark rounded-md">خانه</a>
+                <a href="#menu" class="block px-3 py-2 text-coffee hover:bg-nude-dark rounded-md">منو</a>
+                <a href="#about" class="block px-3 py-2 text-coffee hover:bg-nude-dark rounded-md">درباره ما</a>
+                <a href="#gallery" class="block px-3 py-2 text-coffee hover:bg-nude-dark rounded-md">گالری</a>
+                <a href="#contact" class="block px-3 py-2 text-coffee hover:bg-nude-dark rounded-md">تماس</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-nude to-nude-dark pt-16">
+        <div class="text-center fade-in">
+            <div class="mb-8">
+                <div class="text-8xl mb-4 coffee-steam">☕</div>
+                <h1 class="text-6xl md:text-8xl font-bold text-coffee mb-4">وانیلا</h1>
+                <p class="text-xl md:text-2xl text-coffee-dark mb-8">جایی که قهوه با عشق دم می‌شود</p>
+            </div>
+            <div class="space-y-4">
+                <p class="text-lg text-coffee opacity-80">طعم اصیل قهوه • عطر دلنشین وانیل • لحظات آرام</p>
+                <button onclick="scrollToSection('menu')" class="bg-coffee hover:bg-coffee-dark text-white px-8 py-3 rounded-full text-lg transition-all hover-lift">
+                    مشاهده منو
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-coffee mb-4">منوی ما</h2>
+                <p class="text-xl text-coffee-dark">بهترین قهوه‌ها و نوشیدنی‌های گرم</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Coffee Items -->
+                <div class="menu-category">
+                    <h3 class="text-2xl font-bold text-coffee mb-6 text-center font-classic">☕ قهوه‌های تخصصی</h3>
+                    <div class="space-y-4">
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">اسپرسو وانیلا</h4>
+                                <span class="text-coffee-dark font-bold">۲۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">اسپرسو دوبل با شربت وانیل طبیعی</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">کاپوچینو کلاسیک</h4>
+                                <span class="text-coffee-dark font-bold">۳۰,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">کاپوچینو با شیر بخارپز و فوم ابریشمی</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">لاته وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۳۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">لاته با طعم وانیل و تزئین هنری</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">آمریکانو</h4>
+                                <span class="text-coffee-dark font-bold">۲۲,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">قهوه آمریکایی کلاسیک با طعم قوی</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">موکا وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۴۲,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">ترکیب شکلات، قهوه و وانیل با خامه</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">فلت وایت</h4>
+                                <span class="text-coffee-dark font-bold">۳۸,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">قهوه استرالیایی با شیر میکروفوم</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cold Drinks -->
+                <div class="menu-category">
+                    <h3 class="text-2xl font-bold text-coffee mb-6 text-center font-classic">🧊 نوشیدنی‌های سرد</h3>
+                    <div class="space-y-4">
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">آیس لاته وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۴۰,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">لاته سرد با یخ و شربت وانیل</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">فراپه موکا</h4>
+                                <span class="text-coffee-dark font-bold">۴۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">فراپه با شکلات و خامه</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">کلد برو</h4>
+                                <span class="text-coffee-dark font-bold">۳۸,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">قهوه سرد دم‌آوری شده در ۱۲ ساعت</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">آیس آمریکانو</h4>
+                                <span class="text-coffee-dark font-bold">۳۲,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">آمریکانو سرد با یخ و طعم تلخ</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">شیک وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۴۸,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">شیک بستنی وانیل با قهوه و کارامل</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">آفوگاتو</h4>
+                                <span class="text-coffee-dark font-bold">۴۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">بستنی وانیل با اسپرسو داغ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts & Snacks -->
+                <div class="menu-category">
+                    <h3 class="text-2xl font-bold text-coffee mb-6 text-center font-classic">🍰 دسرها و تنقلات</h3>
+                    <div class="space-y-4">
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">تیرامیسو وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۵۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">تیرامیسوی خانگی با طعم وانیل</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">چیزکیک قهوه</h4>
+                                <span class="text-coffee-dark font-bold">۵۰,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">چیزکیک کرمی با طعم قهوه</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">کوکی وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۲۰,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">کوکی تازه پخت با طعم وانیل</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">کروسان شکلاتی</h4>
+                                <span class="text-coffee-dark font-bold">۳۵,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">کروسان فرانسوی با شکلات تلخ</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">مافین بلوبری</h4>
+                                <span class="text-coffee-dark font-bold">۲۸,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">مافین نرم با میوه بلوبری تازه</p>
+                        </div>
+                        <div class="menu-item bg-nude/50 p-6 rounded-lg hover-lift">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold text-coffee font-classic">براونی وانیل</h4>
+                                <span class="text-coffee-dark font-bold">۴۲,۰۰۰ تومان</span>
+                            </div>
+                            <p class="text-coffee-dark text-sm">براونی شکلاتی با سس وانیل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-br from-nude-dark to-nude">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-coffee mb-4">درباره کافه وانیلا</h2>
+                <p class="text-xl text-coffee-dark">داستان ما، داستان عشق به قهوه است</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-coffee mb-6">🌟 داستان ما</h3>
+                        <p class="text-coffee-dark leading-relaxed mb-4">
+                            کافه وانیلا در سال ۱۴۰۰ با هدف ایجاد فضایی آرام و دلنشین برای عاشقان قهوه تأسیس شد. ما معتقدیم که هر فنجان قهوه، داستانی دارد و هر مشتری، مهمان عزیزی است که باید بهترین تجربه را داشته باشد.
+                        </p>
+                        <p class="text-coffee-dark leading-relaxed">
+                            با استفاده از بهترین دانه‌های قهوه از سراسر جهان و ترکیب آن با عطر دلنشین وانیل طبیعی، فضایی منحصر به فرد خلق کرده‌ایم که حس آرامش و گرمای خانه را به شما منتقل می‌کند.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl text-center hover-lift">
+                            <div class="text-3xl mb-2">☕</div>
+                            <h4 class="font-bold text-coffee mb-2">قهوه تازه</h4>
+                            <p class="text-sm text-coffee-dark">روزانه تهیه شده</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl text-center hover-lift">
+                            <div class="text-3xl mb-2">🌿</div>
+                            <h4 class="font-bold text-coffee mb-2">مواد طبیعی</h4>
+                            <p class="text-sm text-coffee-dark">بدون مواد نگهدارنده</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl text-center hover-lift">
+                            <div class="text-3xl mb-2">👥</div>
+                            <h4 class="font-bold text-coffee mb-2">خدمات گرم</h4>
+                            <p class="text-sm text-coffee-dark">تیم مجرب و دوستانه</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl text-center hover-lift">
+                            <div class="text-3xl mb-2">🏠</div>
+                            <h4 class="font-bold text-coffee mb-2">فضای آرام</h4>
+                            <p class="text-sm text-coffee-dark">محیطی دلنشین</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-coffee mb-4">گالری تصاویر</h2>
+                <p class="text-xl text-coffee-dark">لحظات زیبا در کافه وانیلا</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Gallery Items with CSS-created coffee-themed visuals -->
+                <div class="gallery-item bg-gradient-to-br from-coffee-light to-coffee p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">☕</div>
+                        <p class="text-sm">اسپرسو تازه</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-nude to-nude-dark p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-coffee">
+                        <div class="text-4xl mb-2">🥛</div>
+                        <p class="text-sm">لاته هنری</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-coffee to-coffee-dark p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🍰</div>
+                        <p class="text-sm">دسرهای خوشمزه</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-nude-dark to-coffee-light p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-coffee-dark">
+                        <div class="text-4xl mb-2">🌿</div>
+                        <p class="text-sm">فضای سبز</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-coffee-light to-nude p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-coffee">
+                        <div class="text-4xl mb-2">📚</div>
+                        <p class="text-sm">گوشه مطالعه</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-coffee-dark to-coffee p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🎵</div>
+                        <p class="text-sm">موسیقی آرام</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-nude to-coffee-light p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-coffee">
+                        <div class="text-4xl mb-2">👥</div>
+                        <p class="text-sm">دورهمی دوستان</p>
+                    </div>
+                </div>
+                <div class="gallery-item bg-gradient-to-br from-coffee to-nude-dark p-8 rounded-lg hover-lift aspect-square flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🌅</div>
+                        <p class="text-sm">صبحانه آرام</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-coffee-dark to-coffee">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">تماس با ما</h2>
+                <p class="text-xl text-nude">منتظر دیدار شما هستیم</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-white mb-6">اطلاعات تماس</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="text-2xl">📍</div>
+                                <div>
+                                    <h4 class="font-bold text-white">آدرس</h4>
+                                    <p class="text-nude">تهران، خیابان ولیعصر، نرسیده به پارک ملت، پلاک ۱۲۳</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="text-2xl">📞</div>
+                                <div>
+                                    <h4 class="font-bold text-white">تلفن</h4>
+                                    <p class="text-nude">۰۲۱-۸۸۷۷۶۶۵۵</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="text-2xl">📱</div>
+                                <div>
+                                    <h4 class="font-bold text-white">موبایل</h4>
+                                    <p class="text-nude">۰۹۱۲-۳۴۵-۶۷۸۹</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="text-2xl">✉️</div>
+                                <div>
+                                    <h4 class="font-bold text-white">ایمیل</h4>
+                                    <p class="text-nude">info@vanillacafe.ir</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="text-2xl">🕐</div>
+                                <div>
+                                    <h4 class="font-bold text-white">ساعات کاری</h4>
+                                    <p class="text-nude">شنبه تا پنج‌شنبه: ۸:۰۰ - ۲۳:۰۰</p>
+                                    <p class="text-nude">جمعه: ۱۰:۰۰ - ۲۴:۰۰</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-white mb-6">پیام شما</h3>
+                        <form class="space-y-4" onsubmit="handleContactForm(event)">
+                            <div>
+                                <input type="text" placeholder="نام و نام خانوادگی" required
+                                       class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-nude border border-white/30 focus:border-nude focus:outline-none">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="ایمیل" required
+                                       class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-nude border border-white/30 focus:border-nude focus:outline-none">
+                            </div>
+                            <div>
+                                <input type="tel" placeholder="شماره تماس"
+                                       class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-nude border border-white/30 focus:border-nude focus:outline-none">
+                            </div>
+                            <div>
+                                <textarea placeholder="پیام شما" rows="4" required
+                                          class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-nude border border-white/30 focus:border-nude focus:outline-none resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-nude hover:bg-nude-dark text-coffee-dark font-bold py-3 rounded-lg transition-colors">
+                                ارسال پیام
+                            </button>
+                        </form>
+                        <div id="form-message" class="mt-4 text-center text-nude hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <div class="text-2xl">☕</div>
+                        <h3 class="text-2xl font-bold">کافه وانیلا</h3>
+                    </div>
+                    <p class="text-nude leading-relaxed">
+                        جایی که قهوه با عشق دم می‌شود و لحظات شیرین خلق می‌شوند. ما منتظر حضور گرم شما هستیم.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">دسترسی سریع</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-nude hover:text-white transition-colors">خانه</a></li>
+                        <li><a href="#menu" class="text-nude hover:text-white transition-colors">منو</a></li>
+                        <li><a href="#about" class="text-nude hover:text-white transition-colors">درباره ما</a></li>
+                        <li><a href="#gallery" class="text-nude hover:text-white transition-colors">گالری</a></li>
+                        <li><a href="#contact" class="text-nude hover:text-white transition-colors">تماس</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">شبکه‌های اجتماعی</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-nude hover:text-white transition-colors text-2xl">📘</a>
+                        <a href="#" class="text-nude hover:text-white transition-colors text-2xl">📷</a>
+                        <a href="#" class="text-nude hover:text-white transition-colors text-2xl">🐦</a>
+                        <a href="#" class="text-nude hover:text-white transition-colors text-2xl">📱</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-coffee mt-8 pt-8 text-center">
+                <p class="text-nude">© ۱۴۰۳ کافه وانیلا. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Add smooth scrolling to all nav links
+        document.querySelectorAll('.nav-link, a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Contact form handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            const messageDiv = document.getElementById('form-message');
+            messageDiv.textContent = 'پیام شما با موفقیت ارسال شد! به زودی با شما تماس خواهیم گرفت.';
+            messageDiv.classList.remove('hidden');
+            event.target.reset();
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-coffee-dark', 'font-bold');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-coffee-dark', 'font-bold');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978e8b90f530dc81',t:'MTc1NjgzMjIzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
